@@ -8,4 +8,13 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    proxy: {
+      // /api/clubs -> http://127.0.0.1:8000/clubs
+      '/api': {
+        target: 'http://127.0.0.1:8000',
+        rewrite: (path) => path.replace(/^\/api/, ''),
+      },
+    },
+  },
 })
