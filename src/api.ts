@@ -11,3 +11,18 @@ export async function fetchClubs(): Promise<Club[]> {
   }
   return response.json()
 }
+
+export async function createClub(
+  name: string,
+  description: string,
+): Promise<Club> {
+  const response = await fetch(CLUBS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, description }),
+  })
+  if (!response.ok) {
+    throw new Error(`Creating the club failed with status ${response.status}`)
+  }
+  return response.json()
+}

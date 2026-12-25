@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
-import { fetchClubs } from './api'
+import { createClub, fetchClubs } from './api'
 import { ClubList } from './components/ClubList'
+import { CreateClubForm } from './components/CreateClubForm'
 import type { Club } from './types'
 
 type Status = 'loading' | 'ready' | 'error'
 
 function App() {
+  // The form and the list both need the clubs, so their shared parent owns them.
   const [clubs, setClubs] = useState<Club[]>([])
   const [status, setStatus] = useState<Status>('loading')
 
@@ -29,6 +31,11 @@ function App() {
     }
   }, [])
 
+  async function addClub(name: string, description: string) {
+    const club = await createClub(name, description)
+    setClubs((current) => [...current, club])
+  }
+
   return (
     <main>
       <header>
@@ -42,7 +49,12 @@ function App() {
           page.
         </p>
       )}
-      {status === 'ready' && <ClubList clubs={clubs} />}
+      {status === 'ready' && (
+        <div className="layout">
+          <CreateClubForm onCreate={addClub} />
+          <ClubList clubs={clubs} />
+        </div>
+      )}
     </main>
   )
 }
