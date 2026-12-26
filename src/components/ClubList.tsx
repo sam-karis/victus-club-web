@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import type { Club } from '../types'
 
 type Props = {
@@ -15,7 +16,9 @@ export function ClubList({ clubs }: Props) {
         <ul>
           {clubs.map((club) => (
             <li key={club.id}>
-              <h3>{club.name}</h3>
+              <h3>
+                <Link to={`/clubs/${club.id}`}>{club.name}</Link>
+              </h3>
               {club.description && <p>{club.description}</p>}
             </li>
           ))}

@@ -12,6 +12,17 @@ export async function fetchClubs(): Promise<Club[]> {
   return response.json()
 }
 
+// Resolves to null when there is no such club.
+export async function fetchClub(id: string): Promise<Club | null> {
+  const response = await fetch(`${CLUBS_URL}/${encodeURIComponent(id)}`)
+  // 404: no club has this id. 422: the id isn't a valid UUID.
+  if (response.status === 404 || response.status === 422) return null
+  if (!response.ok) {
+    throw new Error(`Loading the club failed with status ${response.status}`)
+  }
+  return response.json()
+}
+
 export async function createClub(
   name: string,
   description: string,

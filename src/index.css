@@ -128,6 +128,10 @@ button:disabled {
   outline-offset: 2px;
 }
 
+a {
+  color: var(--accent);
+}
+
 section > p {
   margin-top: 16px;
 }
@@ -141,5 +145,42 @@ ul {
 li {
   padding: 16px 0;
   border-bottom: 1px solid var(--divider);
+  overflow-wrap: anywhere;
+  position: relative; /* contains the stretched link below */
+}
+
+li:hover {
+  background: var(--surface);
+}
+
+li a {
+  color: inherit;
+  text-decoration: none;
+}
+
+li:hover a {
+  text-decoration: underline;
+}
+
+/* Stretch the link over its row, so the whole row is clickable. */
+li a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+li a:focus-visible {
+  outline: none;
+}
+
+li a:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+article {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
   overflow-wrap: anywhere;
 }
